@@ -45,14 +45,15 @@
   <div class="wrap">
     <span class="eyebrow">Legal</span>
     <h1>Privacy Policy</h1>
-    <p class="meta-line">Effective 18 November 2026 · Applies to the Nimbu app for Android (<code>com.keshavbits.nimbu</code>)</p>
+    <p class="meta-line">Effective 15 December 2026 · Applies to the Nimbu app for Android (<code>com.keshavbits.nimbu</code>)</p>
 
     <div class="card summary">
       <strong style="font-family:var(--display);font-weight:600">The short version</strong>
       <ul>
         <li>Nimbu has <strong>no servers and no user accounts</strong>. Your financial data is stored on your phone.</li>
         <li>Nimbu reads SMS <strong>only after you turn on Auto-capture</strong>, and processes messages on your phone.</li>
-        <li>We <strong>don't collect, receive, sell or share</strong> your data. There are <strong>no ads, analytics or trackers</strong>.</li>
+        <li>If you connect Gmail, Nimbu reads <strong>only your bank's alert emails</strong>, with read-only access, <strong>on your phone</strong>. Emails go from Google straight to your phone, never to us.</li>
+        <li>We <strong>don't collect, receive, sell or share</strong> your data. There are <strong>no ads, analytics or trackers</strong>. The only thing that can reach us is a masked sample email that you choose to send yourself (section 9).</li>
         <li>Backups go only where you send them (a file or your own Google Drive), <strong>encrypted with your password</strong>.</li>
         <li>Nimbu Pro is bought <strong>through Google Play</strong>. We never see your payment details, and the app only learns whether you have Pro.</li>
       </ul>
@@ -69,6 +70,8 @@
         <tbody>
           <tr><td>Transactions, accounts, categories, tags, budgets and lending records</td><td>The core features of the app</td><td>On your phone</td></tr>
           <tr><td>Bank and card SMS (sender, text, time)</td><td>Detecting transactions, showing the original SMS behind a transaction and avoiding duplicates</td><td>On your phone</td></tr>
+          <tr><td>Bank alert emails from Gmail (sender, subject and the alert text), if you connect Gmail</td><td>Detecting transactions, showing the original email behind a transaction and avoiding duplicates</td><td>On your phone</td></tr>
+          <tr><td>The Gmail addresses you connect, when each was last checked, and banks you add yourself</td><td>Knowing which inboxes to check and for which banks</td><td>On your phone (not included in backups)</td></tr>
           <tr><td>Text you share or paste into Nimbu (for example a bank message), when you add it as a transaction</td><td>Filling in the transaction and showing the message behind it</td><td>On your phone</td></tr>
           <tr><td>Receipts (images or PDFs) and a profile photo, if you add them</td><td>Attaching proof to a transaction; personalising the app</td><td>On your phone</td></tr>
           <tr><td>Your name, if you enter it</td><td>Greeting you in the app</td><td>On your phone</td></tr>
@@ -85,18 +88,34 @@
       <li>If you choose <strong>Sync SMS</strong>, Nimbu scans your inbox for bank messages in the period you pick and shows you a preview. Nothing is saved until you confirm.</li>
       <li>Nimbu keeps the text of bank messages that became transactions or are waiting in your Review inbox, so you can see the original SMS. For other bank messages it ignores, such as OTPs and offers, it keeps only a fingerprint to avoid processing them twice, not their text. You can delete old captured messages at any time in <em>Settings → Advanced → Privacy</em>.</li>
       <li><strong>Sharing or pasting a message.</strong> You can share text to Nimbu from another app (<em>Add to Nimbu</em> in the share menu or the text-selection menu) or paste it on the <em>Add from SMS</em> screen. This needs no SMS permission. Nimbu reads only the text you send it, on your phone, to detect the amount, account, merchant and date. Nothing is saved until you tap <em>Add</em>; if you do, the text is kept with that transaction so you can see it later, and it is deleted when you delete that transaction (or old captured messages in <em>Settings → Advanced → Privacy</em>).</li>
-      <li>SMS content, and text you share or paste, is <strong>never sent to us or to any third party</strong>. It leaves your phone only inside a backup that you create (see section 5).</li>
+      <li>SMS content, and text you share or paste, is <strong>never sent to us or to any third party</strong>. It leaves your phone only inside a backup that you create (see section 6).</li>
     </ul>
 
-    <h2>4. Internet use</h2>
+    <h2>4. Bank alert emails (Gmail)</h2>
+    <p>Many banks in India no longer send SMS for small payments, but they still send an email. If you choose to connect Gmail in <em>Settings → Advanced settings → Email alerts</em>, Nimbu can turn those emails into transactions. It's <strong>off by default</strong>.</p>
+    <ul>
+      <li><strong>Access:</strong> Nimbu asks Google for read-only access to Gmail (<code>gmail.readonly</code>). It can't send, delete, change or label your email. You pick which Google account to connect, and you can connect more than one.</li>
+      <li><strong>Read on your phone:</strong> Nimbu has no servers. The app on your phone asks Google for matching emails and Google sends them straight to the phone, where they're read. Nothing is passed through or stored by us.</li>
+      <li><strong>Only bank emails:</strong> Nimbu searches only for emails from the email domains of banks it recognises, plus any bank you add. Other email is not downloaded. When you use <em>My bank isn't listed</em>, Nimbu looks at only the sender and subject of recent emails that mention a payment, so you can pick your bank; it doesn't read their content.</li>
+      <li><strong>Checked for authenticity:</strong> an email that fails the bank's sender check (DKIM) is never added automatically; it waits in your Review inbox.</li>
+      <li><strong>What's kept:</strong> for an email that became a transaction or is waiting in Review, Nimbu keeps the sender, subject and the alert text (not the rest of the email), so you can see where the transaction came from. For bank emails it ignores, such as offers and OTPs, it keeps only a fingerprint to avoid reading them twice. Nimbu doesn't store your Google password or a long-lived token; Google Play services provides short-lived access on the phone when needed.</li>
+      <li><strong>Backups:</strong> the alert text Nimbu keeps is included in the encrypted backups you create, like captured SMS (section 6). The list of connected inboxes is not.</li>
+      <li><strong>Learning a format:</strong> when you confirm an email in Review, Nimbu can remember that bank's format on your phone, so the next one is added automatically.</li>
+      <li><strong>In the background:</strong> while connected, Nimbu checks for new bank emails about every 30 minutes when you're online.</li>
+      <li><strong>Disconnecting:</strong> tap an inbox and choose <em>Disconnect</em>. Nimbu stops reading it and asks Google to remove its Gmail access. Transactions already added stay. You can also remove access at any time from your Google Account's <a href="https://myaccount.google.com/connections" rel="noopener">third-party connections</a> page.</li>
+    </ul>
+    <p><strong>Google API Services User Data Policy.</strong> Nimbu's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Gmail data is used only to show you your own transactions in the app. It is not used for advertising, not sold, not used to train AI models, and not read by any person, except text you choose to send us yourself (section 9).</p>
+
+    <h2>5. Internet use</h2>
     <p>Nimbu works offline. It connects to the internet only for these features:</p>
     <ul>
-      <li><strong>Google Drive backup</strong>, only if you connect it (see section 5).</li>
-      <li><strong>Google Play Billing</strong>: to show Pro prices, process a purchase, and check whether you have Pro (see section 6).</li>
+      <li><strong>Gmail</strong>, only if you connect it, to fetch your bank's alert emails (see section 4).</li>
+      <li><strong>Google Drive backup</strong>, only if you connect it (see section 6).</li>
+      <li><strong>Google Play</strong>: to show Pro prices, process a purchase, check whether you have Pro (see section 7), and check for app updates.</li>
     </ul>
     <p>These services receive your device's IP address as part of any internet request and handle it under their own privacy policies.</p>
 
-    <h2>5. Backups</h2>
+    <h2>6. Backups</h2>
     <ul>
       <li><strong>Local backup:</strong> you can save a backup file to a location you choose on your phone.</li>
       <li><strong>Google Drive backup:</strong> if you connect Google Drive, Nimbu uploads backups to a “Nimbu Backups” folder in <em>your own</em> Drive. Nimbu uses the <code>drive.file</code> permission, which only lets it see files it created, not the rest of your Drive. It also reads your Google account email address so it can show which account was last backed up to. Automatic backups run only if you turn them on.</li>
@@ -104,7 +123,7 @@
     </ul>
     <p>You can revoke Nimbu's access to Google Drive at any time from your Google Account's <a href="https://myaccount.google.com/connections" rel="noopener">third-party connections</a> page.</p>
 
-    <h2>6. Purchases (Nimbu Pro)</h2>
+    <h2>7. Purchases (Nimbu Pro)</h2>
     <ul>
       <li>Purchases, free trials, renewals and cancellations are handled entirely by <strong>Google Play</strong>, under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>. Your card, UPI or bank details go to Google, never to us or to the app.</li>
       <li>On your phone, Google Play tells Nimbu which Pro product you own, whether it's active or set to renew, and a purchase token. Nimbu checks the purchase's digital signature, then stores only your Pro status on your phone so Pro works offline. It re-checks with Google Play when you open the app.</li>
@@ -112,38 +131,40 @@
       <li>Nimbu Pro status isn't included in backups. After a restore, it's checked again with Google Play.</li>
     </ul>
 
-    <h2>7. Other permissions</h2>
+    <h2>8. Other permissions</h2>
     <ul>
-      <li><strong>Notifications:</strong> to tell you about captured transactions, loan reminders and backup status. Each type can be switched off in the app or in Android settings.</li>
+      <li><strong>Notifications:</strong> to tell you about captured transactions (from SMS or email), loan reminders, backup status and app updates. Each type can be switched off in the app or in Android settings.</li>
       <li><strong>Run at startup:</strong> so background tasks you enabled (SMS catch-up, reminders, automatic backups) keep working after your phone restarts.</li>
       <li><strong>Biometrics (optional):</strong> fingerprint or face unlock is handled by Android. Nimbu never has access to your biometric data.</li>
       <li><strong>Voice entry (optional):</strong> uses your phone's built-in speech recognition service, which may process audio under its provider's own policy (for example Google). Nimbu only receives the recognised text.</li>
       <li><strong>Photos and files:</strong> Nimbu opens only the image or document you pick through the Android file picker.</li>
     </ul>
 
-    <h2>8. Sharing and selling</h2>
-    <p>We do not sell, rent, trade or share your data with anyone. Nimbu contains no advertising SDKs, analytics or crash-reporting services, and no trackers. The only third-party code that handles purchases is Google's own Play Billing library.</p>
+    <h2>9. Sharing and selling</h2>
+    <p><strong>Samples you choose to send.</strong> When Nimbu can't yet read a bank's emails well, it may offer <em>Help Nimbu support this bank</em>. This is optional. Nimbu first hides your details in a copy of one alert (digits become 9s; names, merchants, email addresses and links are replaced), shows you the exact text, and then opens <em>your own</em> email app with a message addressed to us. Nothing is sent unless you press Send in your email app. We use a sample only to add support for that bank's format, and delete it once that's done.</p>
+    <p>Apart from that, we do not sell, rent, trade or share your data with anyone. Nimbu contains no advertising SDKs, analytics or crash-reporting services, and no trackers. The only third-party code that handles purchases is Google's own Play Billing library.</p>
 
-    <h2>9. Keeping and deleting your data</h2>
+    <h2>10. Keeping and deleting your data</h2>
     <p>Your data stays on your phone until you delete it. You can:</p>
     <ul>
       <li>Delete individual transactions, accounts, categories and other records in the app.</li>
-      <li>Delete old captured messages in <em>Settings → Advanced → Privacy</em>.</li>
+      <li>Delete old captured messages (SMS and emails) in <em>Settings → Advanced → Privacy</em>.</li>
+      <li>Disconnect a Gmail inbox in <em>Settings → Advanced settings → Email alerts</em>, which also removes Nimbu's Gmail access at Google.</li>
       <li>Remove all app data by uninstalling Nimbu, or with <em>Android Settings → Apps → Nimbu → Storage → Clear storage</em>.</li>
       <li>Delete Drive backups from the “Nimbu Backups” folder in your Google Drive, and delete any backup files you saved.</li>
     </ul>
     <p>Because we hold no copy of your data, we can't access, recover, or delete it on your behalf.</p>
 
-    <h2>10. Security</h2>
+    <h2>11. Security</h2>
     <p>Nimbu stores data in the app's private storage, which other apps can't read. Secrets such as your backup password are protected with Android Keystore, backups are encrypted, and you can lock the app with a PIN or biometrics. No method of storage is perfectly secure, so please keep your phone's own screen lock enabled.</p>
 
-    <h2>11. Children</h2>
+    <h2>12. Children</h2>
     <p>Nimbu is not directed at children under 13, and we do not knowingly collect data from anyone. Since all data stays on the device, we don't collect data from children either.</p>
 
-    <h2>12. Changes to this policy</h2>
+    <h2>13. Changes to this policy</h2>
     <p>If Nimbu's data practices change, we'll update this page and change the effective date above. Significant changes will also be mentioned in the app's release notes on Google Play.</p>
 
-    <h2>13. Contact</h2>
+    <h2>14. Contact</h2>
     <p>Questions or requests: <a href="mailto:nimbu@keshavbits.tech">nimbu@keshavbits.tech</a></p>
   </div>
 </main>
