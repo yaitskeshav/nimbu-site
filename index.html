@@ -28,6 +28,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 16H10l-4.5 3.2V16H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 5z"/><path d="M8 10h8M8 12.5h5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.2a.6.6 0 0 0 .5.95H11l-1 6.8 7.5-10.9a.6.6 0 0 0-.5-.95H12l1-6.1z"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.3A3.5 3.5 0 0 1 17 18z"/></symbol>
@@ -261,6 +262,17 @@
     </div>
 
     <div class="bento">
+      <!-- Email alerts -->
+      <article class="card feat w6 wide-md reveal" id="email-alerts">
+        <div class="feat-head"><span class="tile lg" style="--t:var(--lime)"><svg class="icon"><use href="#i-mail"/></svg></span><h3>Small payments, still caught</h3></div>
+        <p>From January 2027, many banks stop sending SMS for payments of ₹500 or less, but they still send an email. Connect your Gmail and Nimbu reads those bank emails on your phone, so chai, auto and grocery payments keep showing up. A payment that arrives by both SMS and email is added once.</p>
+        <div class="feat-visual mail-vis">
+          <div class="mail-row off"><span class="tile" style="--t:var(--muted)"><svg class="icon"><use href="#i-sms"/></svg></span><div><b class="num">SMS · ₹120 at a tea stall</b><small>Stops for payments up to ₹500</small></div></div>
+          <div class="mail-row"><span class="tile" style="--t:var(--lime)"><svg class="icon"><use href="#i-mail"/></svg></span><div><b class="num">Email · ₹120 at a tea stall</b><small>Read on your phone and added for you</small></div><svg class="icon ok"><use href="#i-check"/></svg></div>
+        </div>
+        <p class="mail-note">Make sure your email address is registered with your bank, so it sends you transaction alerts by email. You can usually add it in your bank's app or net banking.</p>
+      </article>
+
       <!-- Review -->
       <article class="card feat w3 reveal">
         <div class="feat-head"><span class="tile lg" style="--t:var(--lime)"><svg class="icon"><use href="#i-bell"/></svg></span><h3>Review in a single tap</h3></div>
@@ -444,9 +456,10 @@
       </div>
       <div class="priv-list">
         <div class="card priv reveal"><span class="tile" style="--t:var(--lime)"><svg class="icon"><use href="#i-sms"/></svg></span><b>SMS reading is off until you turn it on</b><span>You choose when Nimbu starts reading messages, and you can sync past messages for just the period you pick.</span></div>
+        <div class="card priv reveal" style="--delay:.03s"><span class="tile" style="--t:var(--lime)"><svg class="icon"><use href="#i-mail"/></svg></span><b>Bank emails, read on your phone</b><span>If you connect Gmail, Nimbu reads only your bank's alerts, with read-only access. Emails go from Google straight to your phone; there's no Nimbu server in between.</span></div>
         <div class="card priv reveal" style="--delay:.06s"><span class="tile" style="--t:var(--blue)"><svg class="icon"><use href="#i-cloud"/></svg></span><b>Encrypted backups, to places you own</b><span>Back up to a file or to your own Google Drive, encrypted with AES-256 and a password only you know.</span></div>
         <div class="card priv reveal" style="--delay:.12s"><span class="tile" style="--t:var(--purple)"><svg class="icon"><use href="#i-lock"/></svg></span><b>App lock and hidden balances</b><span>Lock the app with a PIN or your fingerprint, and hide every balance with one tap.</span></div>
-        <div class="card priv reveal" style="--delay:.18s"><span class="tile" style="--t:var(--teal)"><svg class="icon"><use href="#i-shield"/></svg></span><b>No ads, no analytics, no tracking</b><span>The only internet use is fetching fund and crypto prices, and your Drive backups if you turn them on.</span></div>
+        <div class="card priv reveal" style="--delay:.18s"><span class="tile" style="--t:var(--teal)"><svg class="icon"><use href="#i-shield"/></svg></span><b>No ads, no analytics, no tracking</b><span>Nimbu goes online only for what you turn on: your Drive backups, your bank's emails from Gmail, and Google Play.</span></div>
       </div>
     </div>
   </div>
@@ -471,9 +484,10 @@
     </div>
     <div class="faq">
       <details class="card qa reveal"><summary>How does Nimbu know what I spent?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>Your bank sends an SMS for every UPI payment, card swipe and credit. Once you turn on Auto-capture, Nimbu reads those alerts on your phone and adds each one as a transaction. You can also import past messages for a period you choose; you review everything before it's saved.</p></div></div></details>
-      <details class="card qa reveal"><summary>Which banks does it work with?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>More than 30 banks in India, including HDFC, ICICI, SBI, Axis, Kotak, PNB, AU, Bank of Baroda, Yes Bank and IndusInd. If a message isn't recognised, paste it into Nimbu once and it learns that format for next time.</p></div></div></details>
+      <details class="card qa reveal"><summary>Which banks does it work with?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>More than 30 banks in India, including HDFC, ICICI, SBI, Axis, Kotak, PNB, AU, Bank of Baroda, Yes Bank and IndusInd. If a message isn't recognised, paste it into Nimbu once and it learns that format for next time. Bank alert emails work the same way: confirm one and Nimbu remembers the format.</p></div></div></details>
+      <details class="card qa reveal"><summary>My bank stopped sending SMS for small payments. What now?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>Connect Gmail in <em>Settings → Advanced settings → Email alerts</em>. Banks still email you for those payments, and Nimbu reads only your bank's alert emails, on your phone, with read-only access. First, make sure your email address is registered with your bank (usually in your bank's app or net banking) so it sends transaction alerts by email. You can connect more than one Gmail if different banks write to different addresses. If Nimbu doesn't know your bank yet, add it from the same screen.</p></div></div></details>
       <details class="card qa reveal"><summary>Is my data uploaded anywhere?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>No. There's no Nimbu server and no account. Your data stays in the app on your phone. It only leaves if you back it up, either to a file you save or to your own Google Drive, and those backups are encrypted with your password. Read the <a href="privacy/">privacy policy</a> for details.</p></div></div></details>
-      <details class="card qa reveal"><summary>What does Nimbu use the internet for?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>Two things: Google Drive backups if you turn them on, and Google Play for Pro purchases and app updates. There are no ads and no analytics.</p></div></div></details>
+      <details class="card qa reveal"><summary>What does Nimbu use the internet for?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>Only for things you turn on: Google Drive backups, reading your bank's alert emails from Gmail, and Google Play for Pro purchases and app updates. There are no ads and no analytics.</p></div></div></details>
       <details class="card qa reveal"><summary>What happens when I change phones?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>Back up to a file or to Google Drive, install Nimbu on the new phone and choose “I have a backup”. Transactions, accounts, budgets, loans, receipts and settings all come back. You'll need your backup password; without it, the backup can't be opened.</p></div></div></details>
       <details class="card qa reveal"><summary>Can I add cash spends too?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>Yes. Tap + to add one by hand, use the mic to say it out loud, or import a CSV or Excel file. You can attach a receipt photo or PDF to any transaction.</p></div></div></details>
       <details class="card qa reveal"><summary>Is there an iPhone version?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="ans"><div><p>Not at the moment. Nimbu is Android-only because iOS doesn't let apps read SMS, which is what makes auto-capture possible.</p></div></div></details>

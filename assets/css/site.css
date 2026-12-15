@@ -486,6 +486,18 @@ p { margin: 0; }
 .feat.w3 { grid-column: span 3; }
 .feat.w2 { grid-column: span 2; }
 .feat.w4 { grid-column: span 4; }
+.feat.w6 { grid-column: span 6; min-height: 0; }
+.feat.w6 > p { max-width: 70ch; }
+.mail-vis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+.mail-row { display: flex; align-items: center; gap: 12px; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); padding: 14px 16px; }
+.mail-row > div { flex: 1; min-width: 0; }
+.mail-row b { display: block; font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -.02em; }
+.mail-row small { display: block; color: var(--muted); font-size: 12.5px; }
+.mail-row.off { opacity: .6; }
+.mail-row.off b { text-decoration: line-through; }
+.mail-row .ok { width: 20px; height: 20px; color: var(--lime); flex: none; }
+.feat .mail-note { font-size: 14px; color: var(--muted); border-left: 2px solid var(--lime); padding-left: 12px; max-width: 80ch; }
+@media (max-width: 640px) { .mail-vis { grid-template-columns: 1fr; } }
 .feat p { color: var(--muted); font-size: 15.5px; max-width: 46ch; }
 .feat-head { display: flex; align-items: center; gap: 14px; }
 .feat-visual { margin-top: auto; position: relative; }
