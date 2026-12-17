@@ -1,0 +1,17 @@
+# Nimbu
+
+> Nimbu is an automatic expense tracker for Android, made for India. It reads the transaction alerts a bank already sends, by SMS and by email, and turns every UPI payment and card swipe into a categorised entry. Everything is processed and stored on the phone: there is no Nimbu server and no account.
+
+## Key facts
+- Platform: Android only (iOS does not let apps read SMS). Coming soon on Google Play.
+- How it captures: bank SMS alerts, read on the phone once the user turns Auto-capture on. More than 30 Indian banks are recognised, including HDFC, ICICI, SBI, Axis, Kotak, PNB, AU, Bank of Baroda, Yes Bank and IndusInd.
+- Email alerts: from January 2027 many Indian banks stop sending SMS for payments of Rs 500 or less but still send an email. The user can connect Gmail (read-only); Nimbu reads only bank alert emails, on the phone. A payment that arrives by both SMS and email is added once.
+- Privacy: no account, no Nimbu server, no ads, no analytics. Data leaves the phone only in backups the user makes, to a file or their own Google Drive, encrypted with AES-256 and their password.
+- Features: automatic categories and tags, budgets (overall and per category), insights (trends, categories, cash flow, net worth), money lent with repayment reminders, home-screen widgets, voice entry, export to PDF, Excel and CSV, import from CSV or Excel, app lock.
+- Price: free, with an optional Nimbu Pro upgrade.
+- Contact: nimbu@keshavbits.tech
+
+## Pages
+- [Home](https://nimbu.keshavbits.tech/): what Nimbu does, features and FAQ
+- [Privacy policy](https://nimbu.keshavbits.tech/privacy/): how SMS, Gmail and backup data are handled
+- [Terms](https://nimbu.keshavbits.tech/terms/)
