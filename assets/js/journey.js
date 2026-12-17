@@ -123,9 +123,24 @@
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     window.addEventListener("pointermove", (e) => { mx = e.clientX / window.innerWidth - .5; my = e.clientY / window.innerHeight - .5; }, { passive: true });
   }
+  // Own scroll tween: the browser's smooth scrolling is unreliable over a distance this long
+  // (and is skipped entirely on some setups), so the rail drives the scroll position itself.
+  let tween = 0;
+  const glideTo = (y) => {
+    cancelAnimationFrame(tween);
+    const from = window.scrollY, dist = y - from, dur = clamp(Math.abs(dist) / 2.2, 500, 1400), t0 = performance.now();
+    const step = (now) => {
+      const t = clamp((now - t0) / dur), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      window.scrollTo({ top: from + dist * e, behavior: "instant" });
+      if (t < 1) tween = requestAnimationFrame(step);
+    };
+    tween = requestAnimationFrame(step);
+  };
+  ["wheel", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, () => cancelAnimationFrame(tween), { passive: true }));
   rail.forEach((b, i) => b.addEventListener("click", () => {
+    if (frozen !== null) { target = STOPS[i]; return; }
     const top = J.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + STOPS[i] * (J.offsetHeight - window.innerHeight), behavior: "smooth" });
+    glideTo(top + STOPS[i] * (J.offsetHeight - window.innerHeight));
   }));
 
   let last = 0;
