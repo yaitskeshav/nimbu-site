@@ -163,5 +163,30 @@
 .is-light .cta p { color: #6c6f62; }
 .is-light .cta .btn-ghost { color: #14150f; border-color: rgba(20,21,15,.14); background: rgba(255,255,255,.6); }
 
-/* Widgets are dark in the app in both themes, so they stay dark here, on a home-screen backdrop. */
+/* Widgets sit on a home-screen backdrop and follow the page theme. */
 .widgets { padding: 14px; border-radius: 22px; background: linear-gradient(150deg, color-mix(in srgb, var(--teal) 16%, var(--bg-2)), color-mix(in srgb, var(--lime) 14%, var(--bg-2))); border: 1px solid var(--line); }
+.is-light .wdg { background: #ffffff; border-color: #e2e4d8; color: #14150f; box-shadow: 0 14px 30px -18px rgba(40,48,20,.35); }
+.is-light .wdg small, .is-light .wdg-legend span { color: #6c6f62; }
+.is-light .wdg.lime strong { color: #5e7a12; }
+.is-light .wdg.red strong { color: #e5493a; }
+.is-light .wdg.cats svg circle:first-child { stroke: #eef0e6; }
+
+/* ── Hero: buttons of one height, trust points as chips ────────────────── */
+.hero-ctas .btn { height: 60px; }
+.hero .trust { gap: 10px; font-size: 14px; }
+.hero .trust span {
+  gap: 9px; padding: 8px 14px 8px 8px; border-radius: 999px; color: var(--text); font-weight: 700;
+  border: 1px solid color-mix(in srgb, var(--lime) 34%, var(--line));
+  background: linear-gradient(120deg, color-mix(in srgb, var(--lime) 13%, var(--surface)), color-mix(in srgb, var(--surface) 86%, transparent));
+  box-shadow: 0 10px 26px -16px color-mix(in srgb, var(--lime) 70%, transparent);
+  transition: transform .35s var(--ease), border-color .3s, box-shadow .35s var(--ease);
+}
+.hero .trust span:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--lime) 65%, var(--line)); }
+.hero .trust .icon {
+  width: 24px; height: 24px; padding: 5px; border-radius: 50%; stroke-width: 2.6; color: var(--on-lime);
+  background: linear-gradient(180deg, var(--lime-grad-top), var(--lime-grad-bottom));
+}
+.fx .hero .trust.fade-up { opacity: 1; transform: none; animation: none; }
+.fx .hero .trust span { animation: chipIn .7s var(--ease) both; animation-delay: calc(.75s + var(--n, 0) * .12s); }
+.fx .hero .trust span:nth-child(2) { --n: 1; } .fx .hero .trust span:nth-child(3) { --n: 2; }
+@keyframes chipIn { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
