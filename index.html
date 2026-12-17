@@ -21,6 +21,7 @@
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{var t=localStorage.getItem("nimbu-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/journey.css">
 </head>
 <body>
 
@@ -113,86 +114,126 @@
 
 <main id="top">
 
-<!-- ─────────────────────────── Hero ─────────────────────────── -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="pill fade-up"><b><i class="pulse-dot"></i>Android</b> Coming soon on Google Play</span>
-      <h1>
-        <span class="line"><span>Expenses that</span></span>
-        <span class="line"><span><span class="hl">track</span> themselves.</span></span>
-      </h1>
-      <p class="lede fade-up d1">Nimbu reads the transaction SMS your bank already sends and turns every UPI payment and card swipe into a tidy, categorised entry, right on your phone. No sign-up. No servers. No typing.</p>
-      <div class="hero-ctas fade-up d2">
-        <a href="#get" class="btn btn-primary play-badge">
-          <svg class="icon"><use href="#i-android"/></svg>
-          <span class="pb-text"><span class="pb-small">Coming soon on</span><span class="pb-big">Google Play</span></span>
-        </a>
-        <a href="#how" class="btn btn-ghost">See how it works <svg class="icon"><use href="#i-chev"/></svg></a>
-      </div>
-      <div class="trust fade-up d3">
-        <span><svg class="icon"><use href="#i-check"/></svg>No account needed</span>
-        <span><svg class="icon"><use href="#i-check"/></svg>Data stays on your phone</span>
-        <span><svg class="icon"><use href="#i-check"/></svg>30+ banks recognised</span>
-      </div>
-    </div>
+<!-- ─────────────────────────── Journey: the pinned 3D scroll scene ─────────────────────────── -->
+<section class="journey" id="journey" aria-label="How Nimbu works">
+  <span class="j-anchor" id="how" style="top:24%"></span>
+  <div class="j-sticky">
+    <div class="j-vignette" aria-hidden="true"></div>
+    <canvas class="j-canvas back" aria-hidden="true"></canvas>
 
-    <div class="stage" id="stage">
-      <div class="stage-glow" aria-hidden="true"></div>
-      <div class="ring r1" aria-hidden="true"></div>
-      <div class="ring r2" aria-hidden="true"></div>
+    <div class="j-orbit back" aria-hidden="true"><div class="half"><div class="ring"></div><div class="ring r2"></div></div></div>
 
-      <div class="float f1" data-depth="18" aria-hidden="true"><div class="float-inner">
-        <span class="tile sm" style="--t:var(--amber)"><svg class="icon"><use href="#i-food"/></svg></span>
-        <div><small>Auto-categorised</small><b>Food &amp; Dining</b></div>
-      </div></div>
-      <div class="float f2" data-depth="-24" aria-hidden="true"><div class="float-inner">
-        <span class="tile sm" style="--t:var(--lime)"><svg class="icon"><use href="#i-lock"/></svg></span>
-        <div><small>Read on your phone</small><b>Nothing uploaded</b></div>
-      </div></div>
-      <div class="float f3" data-depth="14" aria-hidden="true"><div class="float-inner">
-        <svg class="mini-donut" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--surface-2)" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#f5b33c" stroke-width="6" stroke-dasharray="38 62" stroke-dashoffset="25"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#8ce01e" stroke-width="6" stroke-dasharray="24 76" stroke-dashoffset="-13"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#3b82f6" stroke-width="6" stroke-dasharray="18 82" stroke-dashoffset="-37"/></svg>
-        <div><small>This month</small><b>Spent 12% less</b></div>
-      </div></div>
-
-      <div class="phone hero-phone" id="heroPhone" role="img" aria-label="Nimbu app: a bank SMS arrives and becomes a categorised transaction">
-        <div class="screen">
-          <i class="cam" aria-hidden="true"></i>
-          <div class="app" aria-hidden="true">
-            <div class="app-status"><span class="num">9:41</span><span class="sb-icons"><svg class="icon"><use href="#i-wifi"/></svg><svg class="icon"><use href="#i-battery"/></svg></span></div>
-
-            <div class="notif" id="notif">
-              <i class="scan-line"></i>
-              <div class="notif-head"><span class="notif-app"><svg class="icon"><use href="#i-sms"/></svg></span><span id="nSender">Messages</span><time>now</time></div>
-              <div class="body" id="nBody"></div>
-            </div>
-
-            <div class="app-head">
-              <div><small>Good morning</small><strong>Aarav</strong></div>
-              <span class="app-avatar">A</span>
-            </div>
-            <div class="app-hero">
-              <div class="ah-top"><span class="ah-label">SPENT · THIS MONTH</span><span class="app-seg"><span>W</span><span class="on">M</span><span>Y</span></span></div>
-              <div class="ah-amt num" id="aSpent">₹18,240</div>
-              <div class="ah-sub"><b>▼ 12%</b> vs same days last month</div>
-            </div>
-            <div class="app-tiles">
-              <div class="app-tile inc"><small>Income · this month</small><strong class="num" id="aIncome">₹85,000</strong></div>
-              <div class="app-tile"><small>Total balance</small><strong class="num" id="aBalance">₹2,41,560</strong></div>
-            </div>
-            <div class="app-section"><b>Recent</b><span>See all</span></div>
-            <div class="app-list" id="aList"></div>
-            <div class="app-nav">
-              <span class="on"><svg class="icon"><use href="#i-home"/></svg>Home</span>
-              <span><svg class="icon"><use href="#i-chart"/></svg>Insights</span>
-              <span class="fab"><svg class="icon"><use href="#i-plus"/></svg></span>
-              <span><svg class="icon"><use href="#i-receipt"/></svg>Activity</span>
-              <span><svg class="icon"><use href="#i-gear"/></svg>Settings</span>
-            </div>
+    <div class="j-stage">
+      <div class="jp" role="img" aria-label="Nimbu app: bank SMS and emails become categorised transactions">
+        <div class="jp-back"></div>
+        <div class="jp-glass"></div>
+        <i class="cam" aria-hidden="true"></i>
+        <div class="app" aria-hidden="true">
+          <div class="app-status"><span class="num">9:41</span><span class="sb-icons"><svg class="icon"><use href="#i-wifi"/></svg><svg class="icon"><use href="#i-battery"/></svg></span></div>
+          <div class="app-head">
+            <div><small>Good morning</small><strong>Aarav</strong></div>
+            <span class="app-avatar">A</span>
           </div>
+          <div class="app-hero">
+            <div class="ah-top"><span class="ah-label">SPENT · THIS MONTH</span><span class="app-seg"><span>W</span><span class="on">M</span><span>Y</span></span></div>
+            <div class="ah-amt num" id="jSpent">₹16,029</div>
+            <div class="ah-sub"><b>▼ 12%</b> vs same days last month</div>
+          </div>
+          <div class="app-tiles">
+            <div class="app-tile inc"><small>Income · this month</small><strong class="num">₹85,000</strong></div>
+            <div class="app-tile"><small>Total balance</small><strong class="num">₹2,41,560</strong></div>
+          </div>
+          <div class="app-section"><b>Recent</b><span>See all</span></div>
+          <div class="app-list" id="jList"></div>
+          <div class="app-nav">
+            <span class="on"><svg class="icon"><use href="#i-home"/></svg>Home</span>
+            <span><svg class="icon"><use href="#i-chart"/></svg>Insights</span>
+            <span class="fab"><svg class="icon"><use href="#i-plus"/></svg></span>
+            <span><svg class="icon"><use href="#i-receipt"/></svg>Activity</span>
+            <span><svg class="icon"><use href="#i-gear"/></svg>Settings</span>
+          </div>
+        </div>
+        <div class="jp-insight" aria-hidden="true">
+          <h4>Where it went <span>This month</span></h4>
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="38" stroke="#1b1d23"/>
+            <circle cx="50" cy="50" r="38" stroke="#f5b33c" data-v="38"/>
+            <circle cx="50" cy="50" r="38" stroke="#8ce01e" data-v="27"/>
+            <circle cx="50" cy="50" r="38" stroke="#3b82f6" data-v="20"/>
+            <circle cx="50" cy="50" r="38" stroke="#a78bfa" data-v="15"/>
+          </svg>
+          <ul>
+            <li style="--c:#f5b33c"><i></i>Food<b>38%</b></li>
+            <li style="--c:#8ce01e"><i></i>Groceries<b>27%</b></li>
+            <li style="--c:#3b82f6"><i></i>Transport<b>20%</b></li>
+            <li style="--c:#a78bfa"><i></i>Bills<b>15%</b></li>
+          </ul>
         </div>
       </div>
     </div>
+
+    <div class="j-orbit front" aria-hidden="true"><div class="half"><div class="ring"></div><div class="ring r2"></div></div></div>
+    <canvas class="j-canvas front" aria-hidden="true"></canvas>
+    <div class="j-msgs" aria-hidden="true"></div>
+
+    <div class="j-caps">
+      <div class="j-cap j-hero hero-copy">
+        <span class="pill fade-up"><b><i class="pulse-dot"></i>Android</b> Coming soon on Google Play</span>
+        <h1>
+          <span class="line"><span>Expenses that</span></span>
+          <span class="line"><span><span class="hl">track</span> themselves.</span></span>
+        </h1>
+        <p class="lede fade-up d1">Nimbu reads the transaction alerts your bank already sends, by SMS and by email, and turns every UPI payment and card swipe into a tidy, categorised entry, right on your phone. No sign-up. No servers. No typing.</p>
+        <div class="hero-ctas fade-up d2">
+          <a href="#get" class="btn btn-primary play-badge">
+            <svg class="icon"><use href="#i-android"/></svg>
+            <span class="pb-text"><span class="pb-small">Coming soon on</span><span class="pb-big">Google Play</span></span>
+          </a>
+          <a href="#how" class="btn btn-ghost">See how it works <svg class="icon"><use href="#i-chev"/></svg></a>
+        </div>
+        <div class="trust fade-up d3">
+          <span><svg class="icon"><use href="#i-check"/></svg>No account needed</span>
+          <span><svg class="icon"><use href="#i-check"/></svg>Data stays on your phone</span>
+          <span><svg class="icon"><use href="#i-check"/></svg>30+ banks recognised</span>
+        </div>
+      </div>
+
+      <div class="j-cap">
+        <span class="j-num">01 <i>/</i> Bank SMS</span>
+        <h2>Your bank texts. <span class="accent">Nimbu does the bookkeeping.</span></h2>
+        <p>You pay by UPI or swipe a card, and your bank sends its usual alert. Nimbu picks out the amount, account, merchant and date, on the device, and files it under the right category.</p>
+        <div class="j-chips"><span><svg class="icon"><use href="#i-sms"/></svg>30+ banks recognised</span><span><svg class="icon"><use href="#i-tag"/></svg>Auto-categorised</span></div>
+      </div>
+
+      <div class="j-cap">
+        <span class="j-num">02 <i>/</i> Bank email <em>NEW</em></span>
+        <h2>Small payments, <span class="accent">still caught.</span></h2>
+        <p>From January 2027, many banks stop sending SMS for payments of ₹500 or less, but they still send an email. Connect your Gmail and Nimbu reads those bank emails on your phone, so chai, auto and grocery payments keep showing up.</p>
+        <div class="j-chips"><span><svg class="icon"><use href="#i-mail"/></svg>Read-only, bank emails only</span><span><svg class="icon"><use href="#i-check"/></svg>SMS + email counted once</span></div>
+      </div>
+
+      <div class="j-cap">
+        <span class="j-num">03 <i>/</i> Insights</span>
+        <h2>See where it <span class="accent">actually</span> goes.</h2>
+        <p>Every captured payment feeds trends, categories and budgets, drawn from your own data. Look under the surface whenever you like.</p>
+        <div class="j-chips"><span><svg class="icon"><use href="#i-chart"/></svg>Trends and categories</span><span><svg class="icon"><use href="#i-target"/></svg>Budgets</span></div>
+      </div>
+
+      <div class="j-cap">
+        <span class="j-num">04 <i>/</i> Private by design</span>
+        <h2>It all stays on <span class="accent">your phone.</span></h2>
+        <p>There's no Nimbu server and no account to create. Alerts are read on the device, and your transactions are stored in the app and nowhere else unless you choose to back them up.</p>
+        <div class="j-chips"><span><svg class="icon"><use href="#i-lock"/></svg>No account</span><span><svg class="icon"><use href="#i-cloud"/></svg>No servers</span><span><svg class="icon"><use href="#i-shield"/></svg>No ads or tracking</span></div>
+      </div>
+    </div>
+
+    <div class="j-rail" aria-label="Story steps">
+      <button type="button"><span>SMS</span></button>
+      <button type="button"><span>Email</span></button>
+      <button type="button"><span>Insights</span></button>
+      <button type="button"><span>Privacy</span></button>
+    </div>
+    <div class="j-scroll" aria-hidden="true"><i></i>Scroll</div>
   </div>
 </section>
 
@@ -201,55 +242,6 @@
   <p class="banks-label">Recognises alerts from <b>30+ banks</b> in India</p>
   <div class="marquee" data-banks="HDFC Bank|ICICI Bank|SBI|Axis Bank|Kotak|PNB|AU Bank|Bank of Baroda|Canara Bank|Union Bank|IDFC First|Yes Bank|IndusInd|Federal Bank|RBL Bank|IDBI Bank"><div class="marquee-track"></div></div>
   <div class="marquee rev" data-banks="Bank of India|Central Bank|Indian Bank|Indian Overseas|UCO Bank|Bank of Maharashtra|Bandhan Bank|Karnataka Bank|Karur Vysya|South Indian Bank|Citi|HSBC|Standard Chartered|American Express|DBS Bank|Paytm Bank"><div class="marquee-track"></div></div>
-</section>
-
-<!-- ─────────────────────────── How it works ─────────────────────────── -->
-<section class="section" id="how">
-  <div class="wrap">
-    <div class="section-head center reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>From bank SMS to sorted, <span class="accent">in a blink.</span></h2>
-      <p class="lede">Your bank already texts you every time money moves. Nimbu reads those alerts and does the bookkeeping for you.</p>
-    </div>
-
-    <div class="steps" id="steps">
-      <div class="steps-line" aria-hidden="true"><svg viewBox="0 0 100 2" preserveAspectRatio="none"><line class="base" x1="0" y1="1" x2="100" y2="1" vector-effect="non-scaling-stroke" stroke-width="2"/><line class="prog" x1="0" y1="1" x2="100" y2="1" pathLength="1" vector-effect="non-scaling-stroke" stroke-width="2"/></svg></div>
-
-      <article class="card step reveal" style="--delay:.0s">
-        <span class="step-num">1</span>
-        <h3>A bank SMS arrives</h3>
-        <p>You pay by UPI or swipe a card. Your bank sends its usual alert, just like today.</p>
-        <div class="step-visual">
-          <div class="sms-from"><svg class="icon"><use href="#i-sms"/></svg>VM-KOTAKB · 9:12 AM</div>
-          <div class="sms-bubble pop" style="--pd:.2s">Sent Rs.1,250.00 from Kotak Bank AC X4470 to ZEPTO on 28-09-26. UPI Ref 426598114420.</div>
-        </div>
-      </article>
-
-      <article class="card step reveal" style="--delay:.12s">
-        <span class="step-num">2</span>
-        <h3>Nimbu reads it on your phone</h3>
-        <p>It picks out the amount, account, merchant and date. It all happens on the device.</p>
-        <div class="step-visual">
-          <div class="parse-text">Sent <mark class="m1">Rs.1,250.00</mark> from Kotak Bank <mark class="m2">AC X4470</mark> to <mark class="m3">ZEPTO</mark> on <mark class="m4">28-09-26</mark>.</div>
-          <div class="parse-legend pop" style="--pd:1.4s"><span>Amount</span><span>Account</span><span>Merchant</span><span>Date</span></div>
-        </div>
-      </article>
-
-      <article class="card step reveal" style="--delay:.24s">
-        <span class="step-num">3</span>
-        <h3>It lands, already sorted</h3>
-        <p>Category, account and tags filled in. A quick review notification lets you change anything.</p>
-        <div class="step-visual">
-          <div class="result-row pop" style="--pd:.3s">
-            <span class="tile" style="--t:var(--green)"><svg class="icon"><use href="#i-cart"/></svg></span>
-            <div class="meta"><b>Zepto</b><small>Groceries · Kotak ••4470</small></div>
-            <span class="amt num">−₹1,250</span>
-          </div>
-          <div class="tagrow pop" style="--pd:.6s"><span class="tagpill"><svg class="icon"><use href="#i-tag"/></svg>quick-commerce</span><span class="tagpill"><svg class="icon"><use href="#i-tag"/></svg>zepto</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
 </section>
 
 <!-- ─────────────────────────── Features ─────────────────────────── -->
@@ -532,5 +524,6 @@
 </footer>
 
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/journey.js" defer></script>
 </body>
 </html>
