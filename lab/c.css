@@ -1,0 +1,13 @@
+/* Prototype C: the current page, with motion tied to the scroll position. */
+.c-progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 60; transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); background: linear-gradient(90deg, var(--lime-grad-bottom), var(--lime-grad-top)); box-shadow: 0 0 14px color-mix(in srgb, var(--lime) 70%, transparent); }
+.c-live .lab-bar { top: auto; bottom: 14px; }
+.c-live .card.reveal, .c-live .card.reveal.in {
+  opacity: var(--rp, 0); transition: none;
+  transform: perspective(1200px) translateY(calc((1 - var(--rp, 0)) * 70px)) rotateX(calc((1 - var(--rp, 0)) * 16deg)) scale(calc(.94 + var(--rp, 0) * .06));
+  transform-origin: 50% 100%;
+}
+.c-live .section-head.reveal { opacity: 1; transform: none; }
+.c-live .section-head .w { transition: none; }
+.c-live .hero-copy, .c-live .stage { will-change: transform; }
+.c-live .gallery { perspective: 1400px; }
+.c-live .shot { transition: none; transform-style: preserve-3d; }
