@@ -19,7 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{var t=localStorage.getItem("nimbu-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("nimbu-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+  if((t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"))==="light")document.documentElement.classList.add("is-light")</script>
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/motion.css">
 </head>
@@ -264,7 +265,8 @@
     <div>
       <span class="eyebrow">Email alerts <em>NEW</em></span>
       <h2 style="margin-top:18px">Small payments, <span class="accent">still caught.</span></h2>
-      <p class="lede" style="margin-top:18px">From January 2027, many banks stop sending SMS for payments of ₹500 or less, but they still send an email. Connect your Gmail and Nimbu reads those bank emails on your phone, so chai, auto and grocery payments keep showing up.</p>
+      <p class="mail-alert" id="mailAlert"><span class="tile" style="--t:var(--amber)"><svg class="icon"><use href="#i-bell"/></svg></span><span><b>From January 2027</b>, many banks stop sending SMS for payments of <mark>₹500 or less</mark>, but they <mark class="ok">still send an email</mark>.</span></p>
+      <p class="lede" style="margin-top:20px">Connect your Gmail and Nimbu reads those bank emails on your phone, so chai, auto and grocery payments keep showing up.</p>
       <div class="mail-points">
         <div class="card reveal"><span class="tile" style="--t:var(--lime)"><svg class="icon"><use href="#i-mail"/></svg></span><div><b>Only your bank's emails</b><span>Read-only access. Nimbu looks for alerts from banks and skips everything else.</span></div></div>
         <div class="card reveal"><span class="tile" style="--t:var(--blue)"><svg class="icon"><use href="#i-lock"/></svg></span><div><b>Read on your phone</b><span>Emails go from Google straight to your phone. There's no Nimbu server in between.</span></div></div>
@@ -519,8 +521,8 @@
   <div class="wrap">
     <div class="cta reveal scale">
       <div>
-        <span class="eyebrow" style="color:#cbf24a">Coming soon</span>
-        <h2 style="margin-top:18px">Stop typing expenses. <span style="color:#cbf24a">Start seeing them.</span></h2>
+        <span class="eyebrow">Coming soon</span>
+        <h2 style="margin-top:18px">Stop typing expenses. <span class="accent">Start seeing them.</span></h2>
         <p>Nimbu is coming soon to Google Play. Drop us a line and we'll let you know the day it's live.</p>
         <div class="ctas">
           <a class="btn btn-primary" data-mail="nimbu@keshavbits.tech" data-subject="Tell me when Nimbu launches" href="mailto:nimbu@keshavbits.tech?subject=Tell%20me%20when%20Nimbu%20launches"><svg class="icon"><use href="#i-mail"/></svg>Notify me</a>

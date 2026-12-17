@@ -13,6 +13,7 @@
   /* ── Screenshots follow the page theme ─────────────────────────────── */
   const isLight = () => (root.dataset.theme ? root.dataset.theme === "light" : window.matchMedia("(prefers-color-scheme: light)").matches);
   const syncShots = () => {
+    root.classList.toggle("is-light", isLight()); // lets the built-in app mock and the closing card follow the theme
     const suffix = isLight() ? "-light" : "";
     $$("img[data-shot]").forEach((img) => {
       const src = `assets/screens/${img.dataset.shot}${suffix}.webp`;
@@ -34,10 +35,12 @@
     const split = (node) => Array.from(node.childNodes).forEach((c) => {
       if (c.nodeType === 3) {
         const f = document.createDocumentFragment();
-        for (const chr of c.textContent) {
-          if (chr === " ") { f.append(" "); continue; }
-          const i = document.createElement("i"); i.className = "ch"; i.style.setProperty("--i", n++); i.style.fontStyle = "normal"; i.textContent = chr; f.append(i);
-        }
+        c.textContent.split(/(\s+)/).forEach((word) => {
+          if (!word.trim()) { if (word) f.append(" "); return; }
+          const wd = document.createElement("span"); wd.className = "wd"; // letters animate, but a word never breaks across lines
+          for (const chr of word) { const i = document.createElement("i"); i.className = "ch"; i.style.setProperty("--i", n++); i.textContent = chr; wd.append(i); }
+          f.append(wd);
+        });
         c.replaceWith(f);
       } else split(c);
     });
@@ -110,6 +113,8 @@
     return { el, ws: $$(".w", el) };
   });
   const cards = $$(".card.reveal"), mailStage = $(".mail-stage");
+  const mailAlert = $("#mailAlert");
+  if (mailAlert) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { mailAlert.classList.add("lit"); io.disconnect(); } }, { threshold: .8 }).observe(mailAlert);
   let sy = window.scrollY, lastY = sy, vel = 0;
   tasks.push(() => {
     const vh = window.innerHeight, y = window.scrollY;

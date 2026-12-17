@@ -110,3 +110,58 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-aurora i, .hero-phone .screen::after { animation: none; }
 }
+
+.fx .hero h1 .wd { display: inline-block; white-space: nowrap; }
+.fx .hero h1 .ch { font-style: normal; }
+
+/* ── The January 2027 line: a callout, with the key phrases marked ─────── */
+.mail-alert {
+  position: relative; display: flex; align-items: center; gap: 16px; margin: 22px 0 0; padding: 18px 20px; border-radius: 22px; overflow: hidden;
+  font-family: var(--display); font-weight: 500; font-size: clamp(16px, 1.55vw, 20px); line-height: 1.45; letter-spacing: -.02em; color: var(--text);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--amber) 14%, var(--surface)), var(--surface) 60%);
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--line));
+  box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--amber) 60%, transparent);
+}
+.mail-alert::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--amber), var(--lime)); }
+.mail-alert .tile { --s: 46px; animation: ring 3.2s var(--ease-in-out) infinite; }
+@keyframes ring { 0%, 78%, 100% { transform: rotate(0); } 82% { transform: rotate(-12deg); } 86% { transform: rotate(10deg); } 90% { transform: rotate(-7deg); } 94% { transform: rotate(4deg); } }
+.mail-alert b { font-weight: 700; color: color-mix(in srgb, var(--amber) 80%, var(--text)); }
+.mail-alert mark {
+  color: inherit; padding: 0 .18em; margin: 0 -.06em; border-radius: .25em; white-space: nowrap;
+  background: linear-gradient(color-mix(in srgb, var(--expense) 30%, transparent), color-mix(in srgb, var(--expense) 30%, transparent)) no-repeat 0 50% / 100% 100%;
+}
+.mail-alert mark.ok { background-image: linear-gradient(color-mix(in srgb, var(--lime) 42%, transparent), color-mix(in srgb, var(--lime) 42%, transparent)); }
+.fx .mail-alert mark { background-size: 0% 100%; transition: background-size .9s var(--ease) .25s; }
+.fx .mail-alert mark.ok { transition-delay: .9s; }
+.fx .mail-alert.lit mark { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) { .mail-alert .tile { animation: none; } }
+
+/* ── Light theme: the built-in app mock, widgets backdrop and closing card ── */
+.is-light .app { --a-bg: #f6f7f1; --a-surface: #ffffff; --a-surface2: #eef0e6; --a-line: #e2e4d8; --a-text: #14150f; --a-muted: #6c6f62; }
+.is-light .hero-phone .screen { background: #f6f7f1; }
+.is-light .app-nav { background: #f6f7f1; }
+.is-light .app-nav span { color: #9a9c8e; }
+.is-light .app-nav span.on, .is-light .app-section span { color: #5e7a12; }
+.is-light .app-nav .fab { color: #10130a; }
+.is-light .app-tile.inc strong, .is-light .app .amt.inc { color: #4c9a0f; }
+.is-light .app .auto-badge { background: rgba(94,122,18,.14); color: #5e7a12; }
+.is-light .app .auto-badge.mail { background: rgba(59,130,246,.14); color: #2563eb; }
+.is-light .notif { background: rgba(255,255,255,.92); color: #14150f; border-color: rgba(20,21,15,.08); box-shadow: 0 16px 36px -14px rgba(40,48,20,.45); }
+.is-light .notif-head { color: rgba(20,21,15,.6); }
+.is-light .notif .body { color: rgba(20,21,15,.86); }
+.is-light .notif.scanning .tok.t-amt { background: rgba(203,242,74,.5); color: #3f5210; box-shadow: 0 0 0 2px rgba(203,242,74,.5); }
+.is-light .notif.scanning .tok.t-acc { background: rgba(59,130,246,.16); color: #1d4ed8; box-shadow: 0 0 0 2px rgba(59,130,246,.16); }
+.is-light .notif.scanning .tok.t-who { background: rgba(245,179,60,.26); color: #8a5a06; box-shadow: 0 0 0 2px rgba(245,179,60,.26); }
+.is-light .notif.is-mail .notif-app { background: rgba(59,130,246,.16); color: #2563eb; }
+.is-light .hero-phone .screen::after { background-image: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.5) 48%, rgba(203,242,74,.16) 52%, transparent 62%); }
+
+.is-light .cta {
+  color: #14150f; border-color: rgba(94,122,18,.25);
+  background: radial-gradient(90% 120% at 100% 0%, rgba(203,242,74,.6), transparent 55%), radial-gradient(70% 90% at 0% 100%, rgba(140,224,30,.22), transparent 60%), #ffffff;
+  box-shadow: var(--shadow);
+}
+.is-light .cta p { color: #6c6f62; }
+.is-light .cta .btn-ghost { color: #14150f; border-color: rgba(20,21,15,.14); background: rgba(255,255,255,.6); }
+
+/* Widgets are dark in the app in both themes, so they stay dark here, on a home-screen backdrop. */
+.widgets { padding: 14px; border-radius: 22px; background: linear-gradient(150deg, color-mix(in srgb, var(--teal) 16%, var(--bg-2)), color-mix(in srgb, var(--lime) 14%, var(--bg-2))); border: 1px solid var(--line); }
