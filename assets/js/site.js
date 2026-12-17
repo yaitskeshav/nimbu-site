@@ -112,6 +112,8 @@
         row: { name: "Swiggy", sub: "Food & Dining · HDFC ••4521", icon: "food", tint: "#f5b33c", amt: -349, time: "9:41 AM", auto: true } },
       { sender: "VM-KOTAKB", body: `Sent <span class="tok t-amt">Rs.1,250.00</span> from Kotak Bank <span class="tok t-acc">AC X4470</span> to <span class="tok t-who">ZEPTO</span> on 28-09-26. UPI Ref 426598114420.`,
         row: { name: "Zepto", sub: "Groceries · Kotak ••4470", icon: "cart", tint: "#8ce01e", amt: -1250, time: "9:41 AM", auto: true } },
+      { mail: true, sender: "HDFC Bank Alerts", body: `<b>UPI transaction alert</b><br><span class="tok t-amt">Rs.40.00</span> has been debited from <span class="tok t-acc">account 4521</span> to <span class="tok t-who">CHAI POINT</span>.`,
+        row: { name: "Chai Point", sub: "Food & Dining · HDFC ••4521", icon: "food", tint: "#f5b33c", amt: -40, time: "9:41 AM", auto: true, mail: true } },
       { sender: "JD-ICICIT", body: `<span class="tok t-amt">INR 612.00</span> spent on ICICI Bank <span class="tok t-acc">Card XX9012</span> on 28-Sep-26 at <span class="tok t-who">UBER INDIA</span>.`,
         row: { name: "Uber", sub: "Transport · ICICI Card ••9012", icon: "car", tint: "#3b82f6", amt: -612, time: "9:41 AM", auto: true } },
       { sender: "AX-HDFCBK", body: `<span class="tok t-amt">Rs.2,000.00</span> credited to <span class="tok t-acc">A/c XX4521</span> by NEFT from <span class="tok t-who">ACME CORP</span> - travel reimbursement.`,
@@ -121,7 +123,7 @@
     const rowHTML = (r) => `
       <div class="app-row">
         <span class="tile sm" style="--t:${r.tint}">${icon(r.icon)}</span>
-        <div class="meta"><b>${r.name}</b><small>${r.sub.split(" · ")[1]}${r.auto ? ` <span class="auto-badge">${icon("sms")}SMS</span>` : ""}</small></div>
+        <div class="meta"><b>${r.name}</b><small>${r.sub.split(" · ")[1]}${r.auto ? (r.mail ? ` <span class="auto-badge mail">${icon("mail")}EMAIL</span>` : ` <span class="auto-badge">${icon("sms")}SMS</span>`) : ""}</small></div>
         <div class="amt ${r.amt > 0 ? "inc" : "exp"} num">${r.amt > 0 ? "+" : "−"}${inr(r.amt)}<small>${r.time}</small></div>
       </div>`;
     const makeRow = (r) => { const w = document.createElement("div"); w.className = "row-wrap"; w.innerHTML = rowHTML(r); return w; };
@@ -161,14 +163,16 @@
         for (const item of incoming) {
           await ready();
           nSender.textContent = item.sender; nBody.innerHTML = item.body;
-          notif.className = "notif show";
+          const nIcon = $(".notif-app", notif); if (nIcon) nIcon.innerHTML = icon(item.mail ? "mail" : "sms");
+          notif.classList.toggle("is-mail", !!item.mail); const mailCls = item.mail ? " is-mail" : "";
+          notif.className = "notif show" + mailCls;
           await sleep(1100);
           notif.classList.add("scanning");
           await sleep(1500);
           const y = list.getBoundingClientRect().top - notif.getBoundingClientRect().top;
           const scale = notif.closest(".phone").getBoundingClientRect().width / notif.closest(".phone").offsetWidth || 1;
           notif.style.setProperty("--absorb-y", y / scale + "px");
-          notif.className = "notif absorb";
+          notif.className = "notif absorb" + mailCls;
           await sleep(420);
 
           const w = makeRow(item.row);
